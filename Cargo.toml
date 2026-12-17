@@ -1,0 +1,27 @@
+[package]
+name = "env-sandbox"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Run a command inside a sanitized, allowlist-only environment with a restricted PATH (Linux)"
+license = "MIT"
+readme = "README.md"
+
+[lib]
+name = "env_sandbox"
+path = "src/lib.rs"
+
+[[bin]]
+name = "env-sandbox"
+path = "src/main.rs"
+
+# No runtime dependencies on purpose: the security-critical core uses only std.
+[dependencies]
+
+[dev-dependencies]
+tempfile = "=3.10.1"
+
+[profile.release]
+opt-level = 2
+lto = true
+panic = "abort"
