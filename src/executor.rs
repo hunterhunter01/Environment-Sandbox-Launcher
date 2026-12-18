@@ -59,12 +59,17 @@ pub fn run(cmd: &ResolvedCommand, args: &[OsString], env: &EnvMap) -> Result<Out
             source: e,
         },
     })?;
+    Ok(outcome_from_status(status))
+}
+
+/// Translate an `ExitStatus` into an [`Outcome`].
+pub fn outcome_from_status(status: std::process::ExitStatus) -> Outcome {
     if let Some(code) = status.code() {
-        Ok(Outcome::Exited(code))
+        Outcome::Exited(code)
     } else if let Some(sig) = status.signal() {
-        Ok(Outcome::Signaled(sig))
+        Outcome::Signaled(sig)
     } else {
         // Stopped/continued states are not reported by `status()`; treat as failure.
-        Ok(Outcome::Exited(crate::error::EXIT_SANDBOX))
+        Outcome::Exited(crate::error::EXIT_SANDBOX)
     }
 }

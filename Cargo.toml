@@ -25,3 +25,7 @@ tempfile = "=3.10.1"
 opt-level = 2
 lto = true
 panic = "abort"
+
+# The GUI is a separate crate (own lockfile) so the core stays dependency-free.
+[workspace]
+exclude = ["env-sandbox-gui"]

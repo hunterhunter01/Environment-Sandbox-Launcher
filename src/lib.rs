@@ -7,5 +7,6 @@ pub mod cli;
 pub mod environment;
 pub mod error;
 pub mod executor;
+pub mod launcher;
 pub mod risk;
 pub mod validator;
