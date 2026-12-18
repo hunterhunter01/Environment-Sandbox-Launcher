@@ -30,6 +30,7 @@ src/
   executor.rs     std::process::Command, env_clear(), exit code / signal mapping
   risk.rs         bonus: environment risk scoring
   error.rs        one error enum -> stable exit codes
+gui/              optional Tkinter front end (Python; not security-critical)
 tests/            93 automated tests (validator 39, environment+risk 24, execution 11, cli 19)
 docs/             architecture.md, security.md
 ```
@@ -108,6 +109,32 @@ cargo test
 no test modifies the host. One test (executable owned by another uid) needs root
 and prints "skipped" otherwise. Tests have **not** been run on other
 distributions, kernels, or as an unprivileged user.
+
+## GUI (optional, Python/Tkinter)
+
+A small desktop front end in `gui/`. It is deliberately **not** security logic:
+it only turns form fields into an argument list and runs the Rust binary with
+`shell=False`. Every check (names, deny list, directories, command lookup) is
+still done by the Rust core, so the GUI cannot weaken it.
+
+```sh
+cargo build --release                      # the GUI needs the binary
+sudo apt install python3-tk                # Tkinter (Debian/Ubuntu), once
+python3 gui/env_sandbox_gui.py
+```
+
+Fill in the allowed variables, approved directories and the command, then press
+**Run in sandbox** (or Enter in the command box). The window shows the exact
+command line executed, stdout and stderr in separate panes, and a green/red
+status with the exit code. **Risk report** scores your current environment.
+The **Presets** menu loads successful and rejected examples for demos.
+On Windows use WSL 2 with Windows 11 (WSLg shows Linux windows); on a plain
+terminal-only server there is no display, so use the CLI.
+
+GUI tests (run the real binary, so build it first): `python3 -m unittest discover -s gui -v`
+(10 tests). I also launched the window under a virtual display (Xvfb), ran a
+successful and a rejected command through it, and inspected a screenshot.
+Not tested: native Windows/macOS Tk, high-DPI scaling.
 
 ## Bonus feature implemented: risk scoring
 
