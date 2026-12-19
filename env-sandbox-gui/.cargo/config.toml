@@ -1,0 +1,3 @@
+# Lets cargo pick dependency versions that match the installed Rust version.
+[resolver]
+incompatible-rust-versions = "fallback"

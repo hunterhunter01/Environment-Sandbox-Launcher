@@ -68,3 +68,12 @@ All statements above about behaviour are backed by the 93 automated tests that
 passed on the development machine (root, rustc 1.75, Ubuntu 24.04). Not tested:
 other OSes/kernels, unprivileged execution, filesystems with ACLs, concurrent
 attackers racing the TOCTOU window.
+
+## GUI note
+
+The optional egui front end (`env-sandbox-gui`) adds no security logic. It calls
+`launcher::prepare` and `launcher::execute`; the GUI cannot start a process, pass
+an environment variable, or alter PATH except through those functions, and a
+test (`preset_cannot_override_security_restrictions`) checks that even a
+hand-forged request containing `LD_PRELOAD` is rejected by the core. Logs store
+variable names only. See `docs/gui.md`.

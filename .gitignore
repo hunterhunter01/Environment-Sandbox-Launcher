@@ -3,3 +3,6 @@ Cargo.lock.bak
 *.swp
 .idea/
 .vscode/
+
+# GUI crate build output
+env-sandbox-gui/target/
